@@ -102,7 +102,7 @@ check "  and ends with its exit code" code 5
 fresh
 pipe ay
 check "first start without a terminal exits 3" code 3
-check "  says what to type" says "type in a terminal: ay"
+check "  says what to type" says "type in a terminal: ay login"
 check "  does not run the installer" not_called
 check "  leaves the home folder alone" empty_home
 
@@ -120,7 +120,14 @@ term ay
 extra=""
 check "AY_TELEMETRY=0 reaches the installer" says "telemetry 0"
 
-for args in login claude-work -c --version install; do
+fresh
+term ay login
+check "ay login before the setup starts it" installer_got start
+fresh
+term ay login claude
+check "  but not with something after it" not_called
+
+for args in claude-work -c --version install; do
   fresh
   term ay "${args}"
   check "ay ${args} before the setup exits 3" code 3

@@ -3,6 +3,7 @@ class Ay < Formula
   homepage "https://github.com/tanguc/ay"
   url "https://github.com/tanguc/ay-shipyard/releases/download/v0.20.0/install.sh"
   sha256 "ddddf67d9147cc40cade905fec3f47d7d1c0eea4536805c3935af7e111a2463c"
+  revision 1
 
   livecheck do
     url :stable
@@ -60,7 +61,7 @@ class Ay < Formula
           exec /bin/bash "$installer" "$@"
           ;;
         -h | --help | help)
-          printf '%s\\n' "$not_yet To set it up, type: ay" \\
+          printf '%s\\n' "$not_yet To set it up, type: ay login" \\
             "These options can follow, for example: ay --no-telemetry" ""
           exec /bin/bash "$installer" --help
           ;;
@@ -68,16 +69,19 @@ class Ay < Formula
 
       if ! [[ -t 0 && -t 1 ]]; then
         printf '%s\\n' "$not_yet Nothing was changed." \\
-          "To set it up, type in a terminal: ay" \\
+          "To set it up, type in a terminal: ay login" \\
           "or run in a script: /bin/bash $installer --yes" >&2
         exit 3
       fi
+
+      # the setup asks for the sign-in itself
+      if [[ ${1:-} = login && $# = 1 ]]; then shift; fi
 
       case ${1:-} in
         # options go to the installer, but not a command meant for ay
         "" | --[!v]* | --verbose) ;;
         *)
-          printf '%s\\n' "$not_yet To set it up, type: ay" >&2
+          printf '%s\\n' "$not_yet To set it up, type: ay login" >&2
           exit 3
           ;;
       esac
@@ -90,9 +94,9 @@ class Ay < Formula
 
   def caveats
     <<~EOS
-      Type `ay` in a terminal to set up AyStack. It installs ay, its gateway and
-      the menu bar app ay-bar into your home folder and Applications, and they
-      update themselves from then on.
+      Type `ay login` in a terminal to set up AyStack and sign in. It installs
+      ay, its gateway and the menu bar app ay-bar into your home folder and
+      Applications, and they update themselves from then on.
 
       The installer sends install statistics, which are stored with your IP
       address; start the setup with `ay --no-telemetry` to turn that off.
