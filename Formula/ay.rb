@@ -1,8 +1,8 @@
 class Ay < Formula
   desc "Starts Claude Code on any of your AI accounts, through a local gateway"
   homepage "https://github.com/tanguc/ay"
-  url "https://github.com/tanguc/ay-shipyard/releases/download/v0.19.0/install.sh"
-  sha256 "8940f4b0e3223226eda2f49f4f7895bc3aa101c5156de7638b3360769ee3f77f"
+  url "https://github.com/tanguc/ay-shipyard/releases/download/v0.20.0/install.sh"
+  sha256 "ddddf67d9147cc40cade905fec3f47d7d1c0eea4536805c3935af7e111a2463c"
 
   livecheck do
     url :stable
